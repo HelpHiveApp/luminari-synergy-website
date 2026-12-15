@@ -29,8 +29,8 @@ export default function Verdaqua() {
         <div>
           <h2 id="seed-soaking-title">Seed soaking with Verdaqua</h2>
           <div className="product-prose">
-            <p>In trials with mustard, beetroot and radish, we explored how plasma-activated water fits into a grower’s existing routine.</p>
-            <p>Verdaqua is water treated using plasma, an energised gas, mixed with crop specific chemistry to improve seed health & early-stage growth. Verdaqua is used in the seed preparation stage: seeds are soaked for an agreed period, then drained and sown into the grower’s usual growing medium.</p>
+            <p>In trials with mustard, beetroot and radish, we explored how Verdaqua fits into growers’ existing seed preparation routines.</p>
+            <p>Verdaqua is our proprietary plant health and growth enhancer, tailored to the specific needs of individual crops. Designed to support seed health, germination and early-stage growth, it is applied before sowing. Seeds are soaked in Verdaqua for a recommended period, then drained and sown into the grower’s usual growing medium.</p>
             <Link className="text-link" href="/research#crop-trials">Explore the crop trials</Link>
           </div>
         </div>
