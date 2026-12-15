@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <article className="editorial-page">
-      <PageIntro label="Company" title="Plasma technology. Practical applications.">
-        <p>Luminari Synergy is a high-tech agriculture company that uses plasma technology. We develop solutions for more sustainable agriculture and environmental rehabilitation.</p>
-      </PageIntro>
+  <article className="editorial-page">
+    <PageIntro label="Company" title="Advancing agriculture. Restoring ecosystems.">
+      <p>Luminari Synergy is an agricultural technology company developing innovative solutions for sustainable agriculture and environmental rehabilitation. Through applied research and proprietary formulations, we work to improve plant health, support crop productivity and restore degraded land.</p>
+    </PageIntro>
       <EditorialSection title="Verdaqua, our agricultural focus">
         <p>Verdaqua is our seed health brand, with commercially available formulas for seed soaking before sowing. We work with growers to understand how it fits into the routines they already use.</p>
         <p><Link className="text-link" href="/verdaqua">Get to know Verdaqua</Link></p>
