@@ -27,7 +27,7 @@ export default function Home() {
         <div className="container hero-brand-links" id="brands">
           <Link className="brand-link" href="/verdaqua">
             <span>Verdaqua</span>
-            <span>Plasma-activated water · Commercially available</span>
+            <span>Plant Health & Growth Enhancer · Commercially available</span>
           </Link>
           <Link className="brand-link" href="#regreen">
             <span>ReGreen</span>
@@ -40,7 +40,7 @@ export default function Home() {
           <div className="feature-copy">
             <p className="section-label">Verdaqua · Commercially available</p>
             <h2 id="verdaqua-heading">A healthy start for seeds with Verdaqua.</h2>
-            <p>Our agricultural brand focuses on the start of a crop. Verdaqua is our proprietary seed-soaking formulation, made with plasma-activated water. Growers use it before sowing to support seed health and early growth.</p>
+            <p>Our agricultural brand focuses on the start of a crop. Verdaqua is our proprietary seed-soaking formulation, used to improve plant health and enhance growth. Growers use it before sowing to support seed health and early growth.</p>
             {/* <p>Soak the seeds at the preparation stage, then drain and sow them into your usual growing medium. The crop and growing setup guide the conversation.</p> */}
             <div className="section-actions">
               <Link className="button" href="/verdaqua">Explore Verdaqua</Link>
@@ -63,7 +63,7 @@ export default function Home() {
         <div className="container">
           <p className="section-label">Our technology</p>
           <div className="technology-intro">
-            <h2 id="technology-title">Verdaqua. From plasma to seed preparation.</h2>
+            <h2 id="technology-title">Verdaqua. Where healthy growth begins.</h2>
             <div className="technology-overview">
               {/* <p>A water treatment process, followed by a practical step before sowing.</p> */}
               <figure className="technology-photo">
@@ -75,7 +75,7 @@ export default function Home() {
                   sizes="(max-width: 900px) 100vw, 38vw"
                   loading="lazy"
                 />
-                <figcaption>Illustration of plasma treatment and seed germination.</figcaption>
+                <figcaption>Illustration of treatment and seed germination.</figcaption>
               </figure>
             </div>
           </div>
@@ -83,17 +83,17 @@ export default function Home() {
             <li>
               <span className="process-step" aria-hidden="true">01</span>
               <h3>Treatment</h3>
-              <p>Plasma is an energised gas, which we use to treat water. The treatment changes the water’s chemistry, producing plasma-activated water.</p>
+              <p>We use our proprietary treatment process to create the foundation of Verdaqua, designed to support seed health and germination.</p>
             </li>
             <li>
               <span className="process-step" aria-hidden="true">02</span>
-              <h3>Enhancement</h3>
-              <p>We add our crop specific chemistry to ensure optimal plant health and early stage growth.</p>
+              <h3>Crop-Specific Enhancement</h3>
+              <p>We tailor the formulation to the needs of individual crops to support healthy germination and early plant development.</p>
             </li>
             <li>
               <span className="process-step" aria-hidden="true">03</span>
-              <h3>Verdaqua for Seed soaking</h3>
-              <p>Seeds are soaked before sowing, drained and then sown into the grower’s usual growing medium.</p>
+              <h3>Seed soaking</h3>
+              <p>Growers soak their seeds in Verdaqua before sowing, then drain and plant them in their usual growing medium.</p>
             </li>
           </ol>
           <Link className="text-link" href="/research">Explore our crop research</Link>
