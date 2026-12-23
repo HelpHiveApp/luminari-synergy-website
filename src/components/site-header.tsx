@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/brand";
 
 const links = [
-  { href: "/#technology", label: "Technology" },
+  { href: "/verdaqua#technology", label: "Technology" },
   { href: "/#brands", label: "Our brands" },
   { href: "/about", label: "Company" },
   { href: "/contact", label: "Contact" },

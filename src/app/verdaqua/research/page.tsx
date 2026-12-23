@@ -3,14 +3,14 @@ import Link from "next/link";
 import { EditorialSection, PageIntro } from "@/components/editorial";
 
 export const metadata: Metadata = {
-  title: "Research",
+  title: "Verdaqua research",
   description: "Our work in progress explores how seed soaking affects germination and early growth in mustard, beetroot and radish.",
 };
 
 export default function Research() {
   return (
     <article className="editorial-page research-page">
-      <PageIntro label="Research" title="What changes when seeds are soaked?">
+      <PageIntro label="Verdaqua research" title="What changes when seeds are soaked?">
         <p>How does seed soaking positively affect germination and early growth? That is the question behind our agricultural trials with Verdaqua.</p>
       </PageIntro>
       <EditorialSection title="Three crops, a shared question" id="crop-trials">

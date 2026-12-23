@@ -1,6 +1,6 @@
 # Luminari Synergy
 
-The Luminari Synergy website, built with Next.js App Router, TypeScript, npm and one shared stylesheet. The five routes are `/`, `/verdaqua`, `/research`, `/about` (Company) and `/contact`.
+The Luminari Synergy website, built with Next.js App Router, TypeScript, npm and one shared stylesheet. The five routes are `/`, `/verdaqua`, `/verdaqua/research`, `/about` (Company) and `/contact`. The former `/research` URL permanently redirects to `/verdaqua/research`.
 
 ## Local preview
 
@@ -17,10 +17,10 @@ Stop the running server with Ctrl+C before reinstalling dependencies. On Windows
 
 - Palette and shared responsive styles: `src/app/globals.css`. Semantic colour variables are defined in `:root`.
 - Homepage copy and composition: `src/app/page.tsx`.
-- Home introduces the parent plasma technology company through a continuous illustrated scene, then Verdaqua, the technology process and ReGreen. All headline, navigation, actions and brand links are HTML. The supplied mockup is not embedded in the site.
+- Home introduces the parent plasma technology company through a continuous illustrated scene, then Verdaqua and ReGreen. The Verdaqua technology process is the final section of `/verdaqua`, linked at `/verdaqua#technology`. All headline, navigation, actions and brand links are HTML. The supplied mockup is not embedded in the site.
 - Shared typography is self-hosted DM Sans, including its light display weight. Purple/navy/green/ivory theme tokens, layout, states and reduced-motion rules live in `src/app/globals.css`.
 - Product hero: `src/components/hero.tsx`. Navigation: `src/components/site-header.tsx`. Footer: `src/components/site-footer.tsx`. Shared full-colour logo: `src/components/brand.tsx`. Root metadata: `src/app/layout.tsx`.
-- Other page copy: `src/app/{verdaqua,research,about,contact}/page.tsx`.
+- Other page copy: `src/app/{verdaqua,about,contact}/page.tsx`. Verdaqua research: `src/app/verdaqua/research/page.tsx`.
 - Photograph attribution and license: `ASSETS.md`.
 
 ## Contact configuration — required before launch
@@ -34,7 +34,7 @@ The enquiry focus supports Verdaqua grower trials, ReGreen research partnerships
 ## Content and assets before launch
 
 - Supply the verified company inbox described above.
-- Home uses the supplied germinating-seed background and a supplied process illustration beside the technology explanation. Verdaqua uses the supplied microgreens lead image. The PNGs are unchanged apart from descriptive filenames; Next.js handles responsive delivery. The process illustration is not presented as actual LS equipment or trial evidence. Asset provenance and previous artwork are documented in `ASSETS.md`.
+- Home uses the supplied germinating-seed background. Verdaqua uses the supplied microgreens lead image and a supplied process illustration beside the technology explanation. The PNGs are unchanged apart from descriptive filenames; Next.js handles responsive delivery. The process illustration is not presented as actual LS equipment or trial evidence. Asset provenance and previous artwork are documented in `ASSETS.md`.
 - No trial data was supplied, so Research describes work in progress. Supply verified results and trial conditions before adding any outcome claims; they are not required to preview this version.
 
 ## Sitemap and crawler discovery

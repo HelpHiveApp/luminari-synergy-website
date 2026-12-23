@@ -6,8 +6,8 @@ const baseURL = process.env.PREVIEW_URL || "http://127.0.0.1:3000";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 const results = [];
-const routes = { "/": "Luminari Synergy", "/verdaqua": "Verdaqua", "/research": "Research", "/about": "Company", "/contact": "Contact" };
-const navigation = { Technology: "/#technology", "Our brands": "/#brands", Company: "/about", Contact: "/contact" };
+const routes = { "/": "Luminari Synergy", "/verdaqua": "Verdaqua", "/verdaqua/research": "Verdaqua research", "/about": "Company", "/contact": "Contact" };
+const navigation = { Technology: "/verdaqua#technology", "Our brands": "/#brands", Company: "/about", Contact: "/contact" };
 const viewports = [{ width: 1536, height: 960 }, { width: 1280, height: 640 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 640 }];
 const destinationCache = new Map();
 await mkdir("artifacts", { recursive: true });
@@ -86,16 +86,14 @@ try {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
       if (route === "/") {
-        assert.equal(await page.locator("h1").innerText(), "Plasma technology,\nfrom lab to field.");
+        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " "), "For this harvest, and the next.");
         assert.ok((await page.locator(".plasma-art").getAttribute("src")).includes("germinating-radish-seed-violet-reflection"));
         assert.equal(await page.locator(".plasma-art").getAttribute("alt"), "");
-        assert.equal(await page.locator(".technology-photo img").getAttribute("loading"), "lazy");
-        const technologyPhoto = await page.locator(".technology-photo img").boundingBox();
-        assert.ok(Math.abs(technologyPhoto.width / technologyPhoto.height - 1672 / 941) < 0.01, "Technology image retains the complete vessel and dish");
+        assert.equal(await page.locator("#technology").count(), 0, "Verdaqua technology no longer appears on the homepage");
         const hero = await page.locator(".plasma-hero").boundingBox();
         const art = await page.locator(".plasma-art").boundingBox();
         const header = await page.locator(".site-header").boundingBox();
-        const action = await page.getByRole("link", { name: "How our technology works", exact: true }).boundingBox();
+        const action = await page.getByRole("link", { name: "How Verdaqua works", exact: true }).boundingBox();
         const brandLinks = await page.locator(".hero-brand-links .brand-link").all();
         const first = await brandLinks[0].boundingBox();
         const second = await brandLinks[1].boundingBox();
@@ -111,13 +109,21 @@ try {
           assert.ok(heading.height <= heading.lineHeight * 2.1, "Desktop headline has two lines");
         }
         if (width <= 600) assert.ok(second.y >= first.y + first.height, "Brand links stack on phones");
-        assert.deepEqual(await page.locator(".process-list h3").allTextContents(), ["Plasma treatment", "Water activation", "Seed soaking"]);
         assert.equal(await page.locator(".hero-brand-links").getByRole("link").count(), 2);
         await page.screenshot({ path: `artifacts/home-${width}x${height}.png`, fullPage: true });
         await page.screenshot({ path: `artifacts/hero-${width}x${height}.png` });
       }
 
       if (route === "/verdaqua") {
+        const technology = page.locator("#technology");
+        assert.equal(await technology.count(), 1);
+        assert.ok(await technology.evaluate(el => el === document.querySelector("main").lastElementChild), "Technology is the last section on the Verdaqua page");
+        assert.equal((await technology.boundingBox()).width, width, "Technology section retains its full-width design");
+        assert.equal(await page.locator(".technology-photo img").getAttribute("loading"), "lazy");
+        const technologyPhoto = await page.locator(".technology-photo img").boundingBox();
+        assert.ok(Math.abs(technologyPhoto.width / technologyPhoto.height - 1672 / 941) < 0.01, "Technology image retains the complete vessel and dish");
+        assert.deepEqual(await page.locator(".process-list h3").allTextContents(), ["Treatment", "Crop-Specific Enhancement", "Seed soaking"]);
+        assert.equal(await page.getByRole("link", { name: "Explore the crop trials", exact: true }).getAttribute("href"), "/verdaqua/research#crop-trials");
         assert.ok((await page.locator(".hero-image").getAttribute("src")).includes("radish-microgreens-violet-droplet"));
         assert.ok((await page.locator(".hero-eyebrow").innerText()).includes("Commercially available"));
         if (width < 601) {
@@ -125,6 +131,11 @@ try {
           const photo = await page.locator(".hero-image").boundingBox();
           assert.ok(copy.y + copy.height < photo.y);
         }
+      }
+      if (route === "/verdaqua/research") {
+        assert.equal(await page.locator(".page-intro .section-label").innerText(), "Verdaqua research");
+        assert.equal(await page.locator("#crop-trials").count(), 1);
+        assert.deepEqual(await page.locator(".crop-list li").allTextContents(), ["Mustard", "Beetroot", "Radish"]);
       }
       if (route === "/contact") {
         assert.equal(await page.getByLabel("I’d like to discuss").inputValue(), "verdaqua");
@@ -136,7 +147,7 @@ try {
           assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
         }
       }
-      if (width === 1536 || width === 390) await page.screenshot({ path: `artifacts/${route === "/" ? "home" : route.slice(1)}-${width}.png`, fullPage: true });
+      if (width === 1536 || width === 390) await page.screenshot({ path: `artifacts/${route === "/" ? "home" : route.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true });
       results.push(`${width}x${height} ${route}: responsive layout, navigation, destinations, imagery, theme and logo passed`);
     }
 
@@ -145,13 +156,13 @@ try {
     assert.equal(await page.locator(":focus").innerText(), "Skip to content");
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(":focus").getAttribute("id"), "main");
-    await page.getByRole("link", { name: "How our technology works", exact: true }).focus();
+    await page.getByRole("link", { name: "How Verdaqua works", exact: true }).focus();
     assert.notEqual(await page.locator(":focus").evaluate(el => getComputedStyle(el).outlineStyle), "none");
     await page.keyboard.press("Enter");
-    await page.waitForURL(`${baseURL}/#technology`);
+    await page.waitForURL(`${baseURL}/verdaqua#technology`);
     await page.waitForFunction(() => document.getElementById("technology-title").getBoundingClientRect().top < innerHeight);
     await page.getByRole("link", { name: "Explore our crop research", exact: true }).click();
-    await page.waitForURL(`${baseURL}/research`);
+    await page.waitForURL(`${baseURL}/verdaqua/research`);
     await page.getByRole("link", { name: "Discuss your crop", exact: true }).click();
     await page.waitForURL(`${baseURL}/contact`);
 
@@ -188,6 +199,18 @@ try {
   assert.equal(response.status(), 404);
   assert.ok(await missing.getByRole("link", { name: "Back to home" }).isVisible());
   assert.deepEqual(errors, [], "No browser console errors or uncaught errors");
+  const legacy = await browser.newPage();
+  const redirect = await legacy.request.get(`${baseURL}/research?source=legacy`, { maxRedirects: 0 });
+  assert.equal(redirect.status(), 308, "Old research URL permanently redirects");
+  assert.equal(redirect.headers().location, "/verdaqua/research?source=legacy", "Redirect preserves query parameters");
+  await legacy.goto(`${baseURL}/research#crop-trials`);
+  await legacy.waitForURL(`${baseURL}/verdaqua/research#crop-trials`);
+  const sitemap = await (await legacy.request.get(`${baseURL}/sitemap.xml`)).text();
+  const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+  assert.ok(sitemapPaths.includes("/verdaqua/research"));
+  assert.equal(sitemapPaths.includes("/research"), false, "Sitemap omits the old research URL");
+  await legacy.close();
+  results.push("Research redirect preserves query parameters and crop-trials anchor; sitemap lists the nested route.");
   results.push("Reduced motion and 404 recovery passed. No browser errors.");
   await writeFile("artifacts/browser-checks.txt", results.join("\n") + "\n");
   console.log(results.join("\n"));

@@ -22,8 +22,8 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Company">
           <p>Luminari Synergy</p>
-          <Link href="/#technology">Our technology</Link>
-          <Link href="/research">Research</Link>
+          <Link href="/verdaqua#technology">Verdaqua technology</Link>
+          <Link href="/verdaqua/research">Verdaqua research</Link>
           <Link href="/about">Company</Link>
           <Link href="/contact">Contact</Link>
         </nav>
