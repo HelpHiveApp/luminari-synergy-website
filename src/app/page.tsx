@@ -60,26 +60,21 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="feature-section regreen-section" id="regreen" aria-labelledby="regreen-heading" tabIndex={-1}>
-        <div className="container feature-grid">
-          <figure className="feature-photo">
-            <Image
-              src="/images/quarry-landscape.jpg"
-              alt="An aerial view of exposed quarry terraces bordered by woodland and vegetation."
-              width={1800}
-              height={1350}
-              sizes="(max-width: 900px) 100vw, 52vw"
-            />
-            <figcaption>Illustrative landscape · Not a ReGreen project</figcaption>
-          </figure>
-          <div className="feature-copy">
-            <div className="section-heading-line">
-              <p className="section-label">ReGreen</p>
-              <span className="development-note">In development</span>
-            </div>
-            <h2 id="regreen-heading">Revegetation, starting with research.</h2>
-            <p>ReGreen is our environmental rehabilitation brand. We’re exploring how to help vegetation return to disturbed land, including former mining sites.</p>
-            <p>Our solutions are in development. We welcome conversations about the land, the challenges and the research questions involved.</p>
+      <section className={`${styles.section} ${styles.mirrored}`} id="regreen" aria-labelledby="regreen-heading" tabIndex={-1}>
+        <figure className={styles.photo}>
+          <Image
+            src="/images/quarry-landscape.jpg"
+            alt="An aerial view of exposed quarry terraces bordered by woodland and vegetation."
+            fill
+            sizes="(max-width: 900px) 100vw, 70vw"
+          />
+          <figcaption className={styles.caption}>Illustrative landscape · Not a ReGreen project</figcaption>
+        </figure>
+        <div className={`container ${styles.content}`}>
+          <div className={`feature-copy ${styles.copy}`}>
+            <p className="section-label">ReGreen · In development</p>
+            <h2 id="regreen-heading">Revegetation, starting<br />with research.</h2>
+            <p>With ReGreen, we’re exploring how reducing soil acidity could help vegetation take root on disturbed land, including former mining sites.</p>
             <div className="section-actions">
               <Link className="button" href="/contact?interest=regreen">Discuss a research partnership</Link>
             </div>

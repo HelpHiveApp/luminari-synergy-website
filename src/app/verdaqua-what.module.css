@@ -82,3 +82,44 @@
     aspect-ratio: 1.5;
   }
 }
+
+.mirrored {
+  background: var(--color-background-secondary);
+}
+
+.mirrored .photo {
+  inset: 0 0 0 auto;
+}
+
+.mirrored .photo::after {
+  background: linear-gradient(
+    to left,
+    transparent 40%,
+    color-mix(in srgb, var(--color-background-secondary) 90%, transparent) 78%,
+    var(--color-background-secondary) 100%
+  );
+}
+
+.mirrored .content {
+  justify-content: flex-start;
+}
+
+.mirrored .caption {
+  right: var(--page-gutter);
+  left: auto;
+}
+
+@media (max-width: 900px) {
+  .mirrored .photo {
+    inset: auto;
+  }
+
+  .mirrored .photo::after {
+    background: linear-gradient(to bottom, transparent 48%, var(--color-background-secondary) 100%);
+  }
+
+  .mirrored .caption {
+    right: auto;
+    left: var(--page-gutter);
+  }
+}
