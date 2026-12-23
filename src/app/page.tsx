@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import styles from "./verdaqua-what.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Luminari Synergy | Home" },
@@ -35,28 +36,28 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section className="feature-section agriculture-section" id="verdaqua" aria-labelledby="verdaqua-heading">
-        <div className="container feature-grid">
-          <div className="feature-copy">
+      <section className={`${styles.section} agriculture-section`} id="verdaqua" aria-labelledby="verdaqua-heading">
+        <figure className={styles.photo}>
+          <Image
+            src="/images/grower-seedlings-trays.jpg"
+            alt="A grower’s hands tending leafy seedlings in black nursery trays."
+            fill
+            sizes="(max-width: 900px) 100vw, 70vw"
+          />
+          <figcaption className={styles.caption}>Illustrative nursery photography · Not a Verdaqua trial</figcaption>
+        </figure>
+        <div className={`container ${styles.content}`}>
+          <div className={`feature-copy ${styles.copy}`}>
             <p className="section-label">Verdaqua · Commercially available</p>
             <h2 id="verdaqua-heading">A healthy start for seeds with Verdaqua.</h2>
-            <p>Our agricultural brand focuses on the start of a crop. Verdaqua is our proprietary seed-soaking formulation, used to improve plant health and enhance growth. Growers use it before sowing to support seed health and early growth.</p>
+            <p>Verdaqua is our proprietary seed-soaking formulation designed for effective seed preperation before sowing and improved seed health. Growers use it before sowing to lay the foundation for healthier plants. </p>
+              {/* Our agricultural brand focuses on the start of a crop. Verdaqua is our proprietary seed-soaking formulation, used to improve plant health and enhance growth. Growers use it before sowing to support seed health and early growth. */}
             {/* <p>Soak the seeds at the preparation stage, then drain and sow them into your usual growing medium. The crop and growing setup guide the conversation.</p> */}
             <div className="section-actions">
               <Link className="button" href="/verdaqua">Explore Verdaqua</Link>
               <Link className="text-link" href="/contact?interest=verdaqua">Discuss a grower trial</Link>
             </div>
           </div>
-          <figure className="feature-photo">
-            <Image
-              src="/images/grower-seedlings-trays.jpg"
-              alt="A grower’s hands tending leafy seedlings in black nursery trays."
-              width={1600}
-              height={1065}
-              sizes="(max-width: 900px) 100vw, 52vw"
-            />
-            <figcaption>Illustrative nursery photography · Not a Verdaqua trial</figcaption>
-          </figure>
         </div>
       </section>
       <section className="technology-section" id="technology" aria-labelledby="technology-title" tabIndex={-1}>
