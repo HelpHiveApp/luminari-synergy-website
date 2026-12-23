@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/hero";
+import styles from "./technology.module.css";
 
 export const metadata: Metadata = {
   title: "Verdaqua | Seed soaking before sowing",
@@ -38,44 +39,44 @@ export default function Verdaqua() {
           </div>
         </section>
       </article>
-      <section className="technology-section" id="technology" aria-labelledby="technology-title" tabIndex={-1}>
-        <div className="container">
-          <p className="section-label">Our technology</p>
-          <div className="technology-intro">
-            <h2 id="technology-title">Verdaqua. Where healthy growth begins.</h2>
-            <div className="technology-overview">
+      <section className={styles.section} id="technology" aria-labelledby="technology-title" tabIndex={-1}>
+        <div className={`container ${styles.layout}`}>
+          <figure className={styles.photo}>
+            <Image
+              src="/images/plasma-water-radish-germination-illustration.png"
+              alt="Illustration of a water vessel under a violet plasma discharge and a dish containing germinating radish seeds."
+              width={1672}
+              height={941}
+              sizes="(max-width: 900px) 100vw, (min-width: 1600px) 634px, 41vw"
+              loading="lazy"
+            />
+            <figcaption>Illustration of treatment and seed germination.</figcaption>
+          </figure>
+          <div className={styles.explanation}>
+            <div className={styles.heading}>
+              <p className={styles.label}>Our technology</p>
+              <h2 id="technology-title">Verdaqua. Where healthy growth begins.</h2>
               {/* <p>A water treatment process, followed by a practical step before sowing.</p> */}
-              <figure className="technology-photo">
-                <Image
-                  src="/images/plasma-water-radish-germination-illustration.png"
-                  alt="Illustration of a water vessel under a violet plasma discharge and a dish containing germinating radish seeds."
-                  width={1672}
-                  height={941}
-                  sizes="(max-width: 900px) 100vw, 38vw"
-                  loading="lazy"
-                />
-                <figcaption>Illustration of treatment and seed germination.</figcaption>
-              </figure>
             </div>
+            <ol className={styles.process}>
+              <li>
+                <span className={styles.number} aria-hidden="true">01</span>
+                <h3>Treatment</h3>
+                <p>We use our proprietary treatment process to create the foundation of Verdaqua, designed to support seed health and germination.</p>
+              </li>
+              <li>
+                <span className={styles.number} aria-hidden="true">02</span>
+                <h3>Crop-Specific Enhancement</h3>
+                <p>We tailor the formulation to the needs of individual crops to support healthy germination and early plant development.</p>
+              </li>
+              <li>
+                <span className={styles.number} aria-hidden="true">03</span>
+                <h3>Seed soaking</h3>
+                <p>Growers soak their seeds in Verdaqua before sowing, then drain and plant them in their usual growing medium.</p>
+              </li>
+            </ol>
+            <Link className={`text-link ${styles.research}`} href="/verdaqua/research">Explore our crop research</Link>
           </div>
-          <ol className="process-list">
-            <li>
-              <span className="process-step" aria-hidden="true">01</span>
-              <h3>Treatment</h3>
-              <p>We use our proprietary treatment process to create the foundation of Verdaqua, designed to support seed health and germination.</p>
-            </li>
-            <li>
-              <span className="process-step" aria-hidden="true">02</span>
-              <h3>Crop-Specific Enhancement</h3>
-              <p>We tailor the formulation to the needs of individual crops to support healthy germination and early plant development.</p>
-            </li>
-            <li>
-              <span className="process-step" aria-hidden="true">03</span>
-              <h3>Seed soaking</h3>
-              <p>Growers soak their seeds in Verdaqua before sowing, then drain and plant them in their usual growing medium.</p>
-            </li>
-          </ol>
-          <Link className="text-link" href="/verdaqua/research">Explore our crop research</Link>
         </div>
       </section>
     </>

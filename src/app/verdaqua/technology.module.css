@@ -1,0 +1,127 @@
+.section {
+  padding-block: 3.25rem;
+  background: var(--color-background-secondary);
+  color: var(--color-navy);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 51fr);
+  grid-template-areas: "image explanation";
+  column-gap: 5%;
+  align-items: center;
+}
+
+.photo {
+  grid-area: image;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.explanation {
+  grid-area: explanation;
+  min-width: 0;
+}
+
+.heading {
+  grid-area: heading;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.heading h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.process {
+  grid-area: process;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.125rem 1.125rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-navy) 18%, transparent);
+  padding-block: 0.875rem;
+}
+
+.number {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.process h3 {
+  grid-column: 2;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.process p {
+  grid-column: 2;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.research {
+  grid-area: research;
+  margin-top: 1.125rem;
+  color: var(--color-navy);
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 2rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "image" "process" "research";
+    row-gap: 1.25rem;
+  }
+
+  .explanation {
+    display: contents;
+  }
+
+  .heading h2 {
+    font-size: clamp(1.75rem, 4.6vw, 2rem);
+  }
+
+  .process,
+  .research {
+    margin-top: 0;
+  }
+}
