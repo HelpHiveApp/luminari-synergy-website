@@ -22,7 +22,7 @@ export default function Home() {
         />
         <div className="container plasma-copy">
           <h1 id="home-title">For this harvest,<br /> and the next.</h1>
-          <p>At Luminari Synergy, we develop technology for sustainable agriculture and environmental rehabilitation.</p>
+          <p>At Luminari Synergy, we develop technology for sustainable agriculture<br /> and environmental rehabilitation.</p>
           <Link className="button hero-button" href="#technology">How our technology works</Link>
         </div>
         <div className="container hero-brand-links" id="brands">
