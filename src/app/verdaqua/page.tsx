@@ -61,18 +61,18 @@ export default function Verdaqua() {
             <ol className={styles.process}>
               <li>
                 <span className={styles.number} aria-hidden="true">01</span>
-                <h3>Treatment</h3>
-                <p>We use our proprietary treatment process to create the foundation of Verdaqua, designed to support seed health and germination.</p>
+                <h3>Seed Activation</h3>
+                <p>We use our proprietary treatment process to create the foundation of Verdaqua, designed to support seed health and germination. Our Verdaqua formulations are developed to promote healthier plant development.</p>
               </li>
               <li>
                 <span className={styles.number} aria-hidden="true">02</span>
-                <h3>Crop-Specific Enhancement</h3>
-                <p>We tailor the formulation to the needs of individual crops to support healthy germination and early plant development.</p>
+                <h3>Crop-Specific Optimization</h3>
+                <p>We tailor Verdaqua formulations and treatment protocols to the unique biochemical composition, morphology, and seed coat characteristics of each crop. This targeted approach is designed to stimulate beneficial biological signaling pathways, supporting healthy germination and early plant development.</p>
               </li>
               <li>
                 <span className={styles.number} aria-hidden="true">03</span>
-                <h3>Seed soaking</h3>
-                <p>Growers soak their seeds in Verdaqua before sowing, then drain and plant them in their usual growing medium.</p>
+                <h3>Developed with Growers</h3>
+                <p>We collaborate with indoor and outdoor growers to develop practical solutions for their seed-to-seedling challenges. Our work with microgreen growers has helped improve production efficiency under real-world growing conditions. Growers have reported healthier seedlings and easier cultivation, with yield increases of up to 31%.</p>
               </li>
             </ol>
             <Link className={`text-link ${styles.research}`} href="/verdaqua/research">Explore our crop research</Link>
