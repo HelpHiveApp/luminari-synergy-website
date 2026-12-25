@@ -27,17 +27,6 @@ export default function Verdaqua() {
             caption: "Illustrative radish microgreens · Not a Verdaqua trial",
           }}
         />
-        <section className="work-section" aria-labelledby="seed-soaking-title">
-          <p className="section-label">Before sowing</p>
-          <div>
-            <h2 id="seed-soaking-title">Seed soaking with Verdaqua</h2>
-            <div className="product-prose">
-              <p>In trials with mustard, beetroot and radish, we explored how Verdaqua fits into growers’ existing seed preparation routines.</p>
-              <p>Verdaqua is our proprietary plant health and growth enhancer, tailored to the specific needs of individual crops. Designed to support seed health, germination and early-stage growth, it is applied before sowing. Seeds are soaked in Verdaqua for a recommended period, then drained and sown into the grower’s usual growing medium.</p>
-              <Link className="text-link" href="/verdaqua/research#crop-trials">Explore the crop trials</Link>
-            </div>
-          </div>
-        </section>
       </article>
       <section className={styles.section} id="technology" aria-labelledby="technology-title" tabIndex={-1}>
         <div className={`container ${styles.layout}`}>
@@ -79,6 +68,19 @@ export default function Verdaqua() {
           </div>
         </div>
       </section>
+      <div className="product-page">
+        <section className="work-section" aria-labelledby="seed-soaking-title">
+          <p className="section-label">Before sowing</p>
+          <div>
+            <h2 id="seed-soaking-title">Seed soaking with Verdaqua</h2>
+            <div className="product-prose">
+              <p>Designed to integrate seamlessly into existing seed preparation routines, Verdaqua requires no specialized equipment.</p>
+              <p>Seeds are soaked in a crop-specific Verdaqua formulation for a recommended period, then drained and sown into the grower’s usual growing medium.</p>
+              <Link className="text-link" href="/contact">Discuss your crop with us</Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }
